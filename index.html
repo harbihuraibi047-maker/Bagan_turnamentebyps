@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Bracket 2 Sisi — eby playstation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #04040a;
+      --bg-panel: rgba(12, 14, 30, 0.78);
+      --bg-card: rgba(16, 20, 44, 0.88);
+      --neon-cyan: #00f0ff;
+      --neon-blue: #3b82f6;
+      --neon-purple: #a855f7;
+      --neon-green: #00ff9d;
+      --neon-gold: #ffd166;
+      --neon-red: #ff4d6d;
+      --border: rgba(0, 240, 255, 0.24);
+      --border-strong: rgba(0, 240, 255, 0.55);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --line: rgba(0, 240, 255, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(ellipse 70% 45% at 20% 0%, rgba(168, 85, 247, 0.24), transparent 60%),
+        radial-gradient(ellipse 65% 40% at 85% 10%, rgba(0, 240, 255, 0.18), transparent 60%),
+        radial-gradient(circle at 50% 100%, rgba(59, 130, 246, 0.14), transparent 50%),
+        linear-gradient(rgba(0, 240, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER CYBER GLASS */
+    header {
+      background: rgba(6, 8, 20, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-strong);
+      box-shadow: 0 0 28px rgba(0, 240, 255, 0.14);
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 2px solid var(--neon-cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(0, 240, 255, 0.25));
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.45), inset 0 0 12px rgba(168, 85, 247, 0.35);
+      flex-shrink: 0;
+      font-size: 22px;
+    }
+    .brand-emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .brand h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #ffffff, var(--neon-cyan), var(--neon-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.35));
+    }
+    .brand p {
+      font-size: 0.72rem;
+      color: #a5b4fc;
+      letter-spacing: 0.02em;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* NEON BUTTONS */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    button:active { transform: scale(0.96); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue), var(--neon-cyan));
+      color: #030712;
+      font-weight: 800;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.42);
+    }
+    .btn-primary:hover { filter: brightness(1.12); box-shadow: 0 0 24px rgba(168, 85, 247, 0.6); }
+    .btn-secondary {
+      background: rgba(16, 20, 44, 0.8);
+      color: #e0f2fe;
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover { background: rgba(0, 240, 255, 0.14); }
+    .btn-success {
+      background: rgba(0, 255, 157, 0.12);
+      color: var(--neon-green);
+      border-color: rgba(0, 255, 157, 0.42);
+    }
+    .btn-success:hover { background: rgba(0, 255, 157, 0.22); }
+    .btn-danger {
+      background: rgba(255, 77, 109, 0.12);
+      color: var(--neon-red);
+      border-color: rgba(255, 77, 109, 0.42);
+    }
+    .btn-danger:hover { background: rgba(255, 77, 109, 0.22); }
+
+    /* SETUP PANEL */
+    .container {
+      width: 100%;
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .setup-card {
+      background: var(--bg-panel);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1.2fr 1.8fr auto;
+      gap: 16px;
+      align-items: start;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+    @media (max-width: 960px) {
+      .setup-card { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #c4b5fd;
+      margin-bottom: 6px;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      background: rgba(4, 6, 16, 0.9);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 9px;
+      color: #fff;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+    }
+    input[type="text"]:focus, textarea:focus {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.22);
+    }
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .slot-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .slot-btn {
+      padding: 5px 10px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(4, 6, 16, 0.85);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      color: #cbd5e1;
+      border-radius: 7px;
+    }
+    .slot-btn.active {
+      background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan));
+      border-color: #fff;
+      color: #030712;
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.45);
+    }
+
+    .setup-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 185px;
+    }
+    .hint {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* PRINT TITLE */
+    .print-header {
+      display: none;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    /* BRACKET 2 SISI */
+    .bracket-stage {
+      background: rgba(3, 5, 14, 0.86);
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      border-radius: 16px;
+      padding: 20px;
+      overflow-x: auto;
+      min-height: 440px;
+      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.65), 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    .empty-state {
+      height: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--muted);
+      gap: 8px;
+    }
+
+    .two-side-board {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 28px;
+      min-width: max-content;
+      padding: 10px 6px 18px;
+    }
+    .side-half {
+      display: flex;
+      gap: 32px;
+      align-items: stretch;
+    }
+    .round-col {
+      width: 215px;
+      display: flex;
+      flex-direction: column;
+    }
+    .round-title {
+      font-family: 'Orbitron', sans-serif;
+      text-align: center;
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--neon-cyan);
+      background: linear-gradient(90deg, rgba(168, 85, 247, 0.24), rgba(0, 240, 255, 0.18), rgba(168, 85, 247, 0.24));
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 6px 8px;
+      margin-bottom: 16px;
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.16);
+    }
+    .round-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      gap: 14px;
+    }
+
+    /* GARIS PENGHUBUNG NEON KIRI & KANAN */
+    .match-slot {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .side-left .round-col:not(:last-child) .match-slot::after {
+      content: '';
+      position: absolute;
+      right: -16px;
+      top: 50%;
+      width: 16px;
+      height: 2px;
+      background: var(--line);
+      box-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+    }
+    .side-left .round-col:not(:first-child) .match-slot::before {
+      content: '';
+      position: absolute;
+      left: -16px;
+      top: 50%;
+      width: 16px;
+      height: 2px;
+      background: var(--line);
+      box-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+    }
+    .side-left .round-col:not(:last-child) .match-slot.pair-top .connector-v {
+      position: absolute;
+      right: -16px;
+      top: 50%;
+      bottom: -50%;
+      width: 2px;
+      background: var(--line);
+      box-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+    }
+
+    .side-right .round-col:not(:first-child) .match-slot::before {
+      content: '';
+      position: absolute;
+      left: -16px;
+      top: 50%;
+      width: 16px;
+      height: 2px;
+      background: var(--line);
+      box-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+    }
+    .side-right .round-col:not(:last-child) .match-slot::after {
+      content: '';
+      position: absolute;
+      right: -16px;
+      top: 50%;
+      width: 16px;
+      height: 2px;
+      background: var(--line);
+      box-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+    }
+    .side-right .round-col:not(:first-child) .match-slot.pair-top .connector-v {
+      position: absolute;
+      left: -16px;
+      top: 50%;
+      bottom: -50%;
+      width: 2px;
+      background: var(--line);
+      box-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+    }
+
+    /* MATCH CARD CYBER */
+    .match-card {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid rgba(168, 85, 247, 0.38);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      transition: all 0.2s ease;
+    }
+    .match-card:hover {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.25);
+    }
+    .match-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3px 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.56rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #c4b5fd;
+      background: rgba(6, 8, 22, 0.92);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.16);
+    }
+    .tie-tag {
+      background: rgba(255, 209, 102, 0.2);
+      color: var(--neon-gold);
+      border: 1px solid rgba(255, 209, 102, 0.5);
+      border-radius: 4px;
+      padding: 1px 4px;
+      font-size: 0.54rem;
+    }
+
+    .team {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      padding: 6px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      min-height: 40px;
+    }
+    .team:last-child { border-bottom: none; }
+    .team.winner {
+      background: linear-gradient(90deg, rgba(0, 255, 157, 0.16), rgba(0, 240, 255, 0.04));
+      border-left: 3px solid var(--neon-green);
+    }
+    .team.winner .team-name-main {
+      color: var(--neon-green);
+      font-weight: 800;
+      text-shadow: 0 0 8px rgba(0, 255, 157, 0.35);
+    }
+    .team.bye .team-label { color: #64748b; font-style: italic; }
+
+    .team-label {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .team-name-main {
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+    }
+    .team-club-sub {
+      display: flex;
+      align-items: center;
+      font-size: 0.64rem;
+      color: #67e8f9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+    .club-logo {
+      width: 15px;
+      height: 15px;
+      object-fit: contain;
+      margin-right: 4px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .score-area {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .score-box {
+      width: 31px;
+      height: 23px;
+      text-align: center;
+      background: #040610;
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      border-radius: 5px;
+      color: var(--neon-cyan);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .pen-btn {
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      border-radius: 5px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.58rem;
+      font-weight: 800;
+      background: #0f172a;
+      color: #cbd5e1;
+      border: 1px solid rgba(0, 240, 255, 0.4);
+    }
+    .pen-btn.active {
+      background: var(--neon-gold);
+      color: #000;
+      border-color: var(--neon-gold);
+    }
+
+    /* PANEL TENGAH: FINAL & JUARA */
+    .center-final {
+      width: 256px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 0 6px;
+    }
+    .trophy-box { text-align: center; }
+    .trophy-icon {
+      font-size: 3.4rem;
+      filter: drop-shadow(0 0 18px rgba(255, 209, 102, 0.5));
+    }
+    .final-badge {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--neon-gold);
+      text-shadow: 0 0 12px rgba(255, 209, 102, 0.45);
+      margin-top: 2px;
+    }
+    .champion-card {
+      width: 100%;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(0, 240, 255, 0.16));
+      border: 1.5px solid var(--neon-gold);
+      border-radius: 12px;
+      padding: 12px;
+      display: none;
+      box-shadow: 0 0 22px rgba(255, 209, 102, 0.22);
+    }
+    .champion-card.show { display: block; }
+    .champion-card .label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--neon-gold);
+      text-transform: uppercase;
+    }
+    .champion-card .name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #fff;
+      margin-top: 4px;
+      word-break: break-word;
+    }
+
+    /* PRINT - UKURAN KERTAS A2 LANDSCAPE (594mm x 420mm) */
+    @page {
+      size: 594mm 420mm;
+      margin: 10mm;
+    }
+    @media print {
+      body {
+        background: #fff !important;
+        color: #000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      header, .setup-card, .no-print { display: none !important; }
+      .print-header {
+        display: block !important;
+        color: #0f172a !important;
+        margin-bottom: 10mm !important;
+      }
+      .print-header h2 { font-size: 28pt !important; }
+      .print-header p { font-size: 14pt !important; }
+      .container {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .bracket-stage {
+        background: #fff !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        min-height: auto !important;
+      }
+      .two-side-board {
+        width: 100% !important;
+        min-width: 0 !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 14px !important;
+        padding: 0 !important;
+      }
+      .side-half { gap: 18px !important; flex: 1 !important; }
+      .round-col { width: auto !important; flex: 1 !important; min-width: 0 !important; }
+      .center-final { width: 220px !important; flex-shrink: 0 !important; }
+      .round-title {
+        background: #312e81 !important;
+        color: #fff !important;
+        box-shadow: none !important;
+        font-size: 10pt !important;
+        padding: 6px 6px !important;
+        margin-bottom: 12px !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .round-body { gap: 10px !important; }
+      .match-card { background: #fff !important; border-color: #475569 !important; box-shadow: none !important; }
+      .match-head { background: #f1f5f9 !important; color: #1e293b !important; border-color: #cbd5e1 !important; padding: 3px 6px !important; font-size: 7.5pt !important; }
+      .team { border-color: #cbd5e1 !important; padding: 5px 6px !important; min-height: 36px !important; }
+      .team.winner { background: #dcfce7 !important; border-left: 3px solid #16a34a !important; }
+      .team-name-main { color: #0f172a !important; text-shadow: none !important; font-size: 9.5pt !important; }
+      .team.winner .team-name-main { color: #166534 !important; }
+      .team-club-sub { color: #0e7490 !important; font-size: 8pt !important; }
+      .club-logo { width: 16px !important; height: 16px !important; }
+      .score-box { background: #fff !important; color: #000 !important; border-color: #64748b !important; width: 30px !important; height: 24px !important; font-size: 9pt !important; }
+      .pen-btn:not(.active) { display: none !important; }
+      .final-badge { color: #b45309 !important; text-shadow: none !important; font-size: 14pt !important; }
+      .trophy-icon { font-size: 3.4rem !important; }
+      .champion-card { background: #fef3c7 !important; border-color: #d97706 !important; box-shadow: none !important; padding: 10px !important; }
+      .champion-card .name { color: #0f172a !important; font-size: 13pt !important; }
+      .side-left .round-col:not(:last-child) .match-slot::after,
+      .side-left .round-col:not(:first-child) .match-slot::before,
+      .side-left .round-col:not(:last-child) .match-slot.pair-top .connector-v,
+      .side-right .round-col:not(:first-child) .match-slot::before,
+      .side-right .round-col:not(:last-child) .match-slot::after,
+      .side-right .round-col:not(:first-child) .match-slot.pair-top .connector-v {
+        background: #475569 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-emblem">
+        <img
+          src="./logo-ebyps.png"
+          alt="Logo Eby PlayStation"
+          onerror="this.parentElement.textContent='🎮';"
+        />
+      </div>
+      <div>
+        <h1>eby playstation</h1>
+        <p>Cyber Bracket 2 Sisi • Neon Turnamen (4 – 192 Pemain)</p>
+      </div>
+    </div>
+    <div class="header-actions no-print">
+      <button class="btn-secondary" onclick="printBracket()">🖨️ Cetak Bagan (A2)</button>
+      <button class="btn-danger" onclick="resetAll()">🗑️ Reset</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- PANEL PENGATURAN -->
+    <section class="setup-card no-print">
+      <div>
+        <label for="tournamentTitle">Nama Turnamen</label>
+        <input type="text" id="tournamentTitle" value="Cyber Cup — eby playstation" />
+
+        <div class="hint" style="margin-top:10px;font-weight:700;color:#c4b5fd;">Target Slot Cepat (4 – 192):</div>
+        <div class="slot-grid">
+          <button type="button" class="slot-btn active" onclick="setQuickSlot(4)">4</button>
+          <button type="button" class="slot-btn" onclick="setQuickSlot(8)">8</button>
+          <button type="button" class="slot-btn" onclick="setQuickSlot(16)">16</button>
+          <button type="button" class="slot-btn" onclick="setQuickSlot(32)">32</button>
+          <button type="button" class="slot-btn" onclick="setQuickSlot(64)">64</button>
+          <button type="button" class="slot-btn" onclick="setQuickSlot(128)">128</button>
+          <button type="button" class="slot-btn" onclick="setQuickSlot(192)">192</button>
+        </div>
+        <div class="hint">Statistik: <strong id="statSummary" style="color:var(--neon-cyan);">0 peserta • Bagan 0 slot</strong></div>
+      </div>
+
+      <div>
+        <label for="playersInput">
+          <span>Daftar Pemain &amp; Klub/Negara (Format: Nama - Klub)</span>
+          <span id="playerCountText" style="color:var(--neon-cyan);">0 / 192</span>
+        </label>
+        <textarea id="playersInput" placeholder="Andi - Real Madrid&#10;Budi - Man City&#10;Rizky - Indonesia&#10;Dimas - Argentina"></textarea>
+      </div>
+
+      <div class="setup-actions">
+        <button type="button" class="btn-primary" onclick="generateBracket(true)">🎲 Acak &amp; Buat Bagan</button>
+        <button type="button" class="btn-success" onclick="generateBracket(false)">📋 Buat Urut</button>
+        <button type="button" class="btn-secondary" onclick="fillSamplePlayers()">✨ Isi Contoh</button>
+      </div>
+    </section>
+
+    <!-- JUDUL CETAK -->
+    <div class="print-header">
+      <h2 id="printTitle">Cyber Cup — eby playstation</h2>
+      <p>Bagan Turnamen Resmi — eby playstation</p>
+    </div>
+
+    <!-- AREA BAGAN 2 SISI -->
+    <section class="bracket-stage">
+      <div id="bracketContainer" class="empty-state">
+        <div style="font-size:3rem;">🕹️</div>
+        <p><strong>Belum ada bagan turnamen</strong></p>
+        <p style="font-size:0.82rem;">Pilih slot (4–192), masukkan daftar pemain &amp; klub, lalu klik <strong>Acak &amp; Buat Bagan</strong>.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const MAX_PLAYERS = 192;
+    const STORAGE_KEY = 'eby_ps_cyber_2side_a2_v1';
+    let selectedSlot = 4;
+    let state = {
+      title: 'Cyber Cup — eby playstation',
+      players: [],
+      rounds: []
+    };
+
+    const LOGO_MAP = {
+      'real madrid': 'https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg',
+      'barcelona': 'https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg',
+      'atletico madrid': 'https://upload.wikimedia.org/wikipedia/en/f/f4/Atletico_Madrid_2017_logo.svg',
+      'man city': 'https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg',
+      'manchester city': 'https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg',
+      'man united': 'https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg',
+      'manchester united': 'https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg',
+      'arsenal': 'https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg',
+      'liverpool': 'https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg',
+      'chelsea': 'https://upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg',
+      'tottenham': 'https://upload.wikimedia.org/wikipedia/en/b/b4/Tottenham_Hotspur.svg',
+      'psg': 'https://upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg',
+      'bayern': 'https://upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg',
+      'bayern munich': 'https://upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg',
+      'dortmund': 'https://upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg',
+      'inter milan': 'https://upload.wikimedia.org/wikipedia/commons/0/05/FC_Internazionale_Milano_2021.svg',
+      'inter': 'https://upload.wikimedia.org/wikipedia/commons/0/05/FC_Internazionale_Milano_2021.svg',
+      'ac milan': 'https://upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg',
+      'milan': 'https://upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg',
+      'juventus': 'https://upload.wikimedia.org/wikipedia/commons/b/bc/Juventus_FC_2017_icon_%28black%29.svg',
+      'napoli': 'https://upload.wikimedia.org/wikipedia/commons/2/2d/SSC_Neapel.svg',
+      'al nassr': 'https://upload.wikimedia.org/wikipedia/en/9/96/Al-Nassr_FC_Logo.svg',
+      'al hilal': 'https://upload.wikimedia.org/wikipedia/commons/5/55/Al_Hilal_SFC_Logo.svg',
+      'indonesia': 'https://flagcdn.com/w40/id.png',
+      'argentina': 'https://flagcdn.com/w40/ar.png',
+      'brazil': 'https://flagcdn.com/w40/br.png',
+      'brasil': 'https://flagcdn.com/w40/br.png',
+      'france': 'https://flagcdn.com/w40/fr.png',
+      'prancis': 'https://flagcdn.com/w40/fr.png',
+      'portugal': 'https://flagcdn.com/w40/pt.png',
+      'spain': 'https://flagcdn.com/w40/es.png',
+      'spanyol': 'https://flagcdn.com/w40/es.png',
+      'germany': 'https://flagcdn.com/w40/de.png',
+      'jerman': 'https://flagcdn.com/w40/de.png',
+      'england': 'https://flagcdn.com/w40/gb-eng.png',
+      'inggris': 'https://flagcdn.com/w40/gb-eng.png',
+      'italy': 'https://flagcdn.com/w40/it.png',
+      'italia': 'https://flagcdn.com/w40/it.png',
+      'netherlands': 'https://flagcdn.com/w40/nl.png',
+      'belanda': 'https://flagcdn.com/w40/nl.png',
+      'belgium': 'https://flagcdn.com/w40/be.png',
+      'japan': 'https://flagcdn.com/w40/jp.png',
+      'jepang': 'https://flagcdn.com/w40/jp.png',
+      'south korea': 'https://flagcdn.com/w40/kr.png',
+      'morocco': 'https://flagcdn.com/w40/ma.png',
+      'croatia': 'https://flagcdn.com/w40/hr.png',
+      'uruguay': 'https://flagcdn.com/w40/uy.png'
+    };
+
+    function getClubLogo(name) {
+      if (!name) return null;
+      return LOGO_MAP[name.toLowerCase().trim()] || null;
+    }
+
+    const playersInput = document.getElementById('playersInput');
+    const tournamentTitle = document.getElementById('tournamentTitle');
+    const playerCountText = document.getElementById('playerCountText');
+
+    playersInput.addEventListener('input', () => {
+      playerCountText.textContent = `${parsePlayers().length} / ${MAX_PLAYERS}`;
+      localStorage.setItem(STORAGE_KEY + '_draft', playersInput.value);
+    });
+    tournamentTitle.addEventListener('input', () => {
+      state.title = tournamentTitle.value.trim() || 'Cyber Cup — eby playstation';
+      saveState();
+    });
+
+    function setQuickSlot(n) {
+      selectedSlot = n;
+      document.querySelectorAll('.slot-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.textContent) === n);
+      });
+    }
+
+    function parsePlayers() {
+      return playersInput.value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, MAX_PLAYERS);
+    }
+
+    function fillSamplePlayers() {
+      const clubs = ['Real Madrid', 'Man City', 'Barcelona', 'Arsenal', 'Indonesia', 'Argentina', 'PSG', 'Liverpool'];
+      const list = Array.from({ length: selectedSlot }, (_, i) => `Pemain ${i + 1} - ${clubs[i % clubs.length]}`);
+      playersInput.value = list.join('\n');
+      playerCountText.textContent = `${list.length} / ${MAX_PLAYERS}`;
+      localStorage.setItem(STORAGE_KEY + '_draft', playersInput.value);
+    }
+
+    function nextPowerOf2(n) {
+      let p = 4;
+      while (p < n) p *= 2;
+      return Math.min(p, 256);
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getRoundLabel(totalMatchesInRound, isRightSide) {
+      if (totalMatchesInRound === 1) return 'Final';
+      if (totalMatchesInRound === 2) return isRightSide ? 'Semi Final 2' : 'Semi Final 1';
+      if (totalMatchesInRound === 4) return 'Perempat Final';
+      if (totalMatchesInRound === 8) return '16 Besar';
+      if (totalMatchesInRound === 16) return '32 Besar';
+      if (totalMatchesInRound === 32) return '64 Besar';
+      if (totalMatchesInRound === 64) return '128 Besar';
+      if (totalMatchesInRound === 128) return '256 Besar';
+      return `${totalMatchesInRound * 2} Besar`;
+    }
+
+    function generateBracket(shouldShuffle) {
+      const raw = parsePlayers();
+      if (raw.length < 2) {
+        alert('Masukkan minimal 2 nama pemain.');
+        return;
+      }
+
+      const players = shouldShuffle ? shuffle(raw) : raw;
+      const size = nextPowerOf2(players.length);
+      const byeCount = size - players.length;
+
+      const seeded = [];
+      const byePositions = new Set();
+      for (let i = 0; i < byeCount; i++) byePositions.add(i * 2 + 1);
+
+      let pIdx = 0;
+      for (let slot = 0; slot < size; slot++) {
+        if (byePositions.has(slot) && pIdx < players.length) seeded.push('BYE');
+        else if (pIdx < players.length) seeded.push(players[pIdx++]);
+        else seeded.push('BYE');
+      }
+
+      const rounds = [];
+      const r0 = [];
+      for (let i = 0; i < size; i += 2) {
+        r0.push({ t1: seeded[i], t2: seeded[i + 1], s1: '', s2: '', penWinner: null });
+      }
+      rounds.push(r0);
+
+      let count = r0.length / 2;
+      while (count >= 1) {
+        rounds.push(Array.from({ length: count }, () => ({ t1: '', t2: '', s1: '', s2: '', penWinner: null })));
+        count /= 2;
+      }
+
+      state = {
+        title: tournamentTitle.value.trim() || 'Cyber Cup — eby playstation',
+        players: raw,
+        rounds
+      };
+
+      recomputeProgression();
+      saveState();
+      renderBracket();
+    }
+
+    function getWinner(match) {
+      if (match.t1 === 'BYE' && match.t2 && match.t2 !== 'BYE') return { side: 2, name: match.t2 };
+      if (match.t2 === 'BYE' && match.t1 && match.t1 !== 'BYE') return { side: 1, name: match.t1 };
+      if (!match.t1 || !match.t2) return null;
+
+      const s1 = match.s1 === '' ? null : Number(match.s1);
+      const s2 = match.s2 === '' ? null : Number(match.s2);
+      if (s1 === null || s2 === null || Number.isNaN(s1) || Number.isNaN(s2)) return null;
+
+      if (s1 > s2) return { side: 1, name: match.t1 };
+      if (s2 > s1) return { side: 2, name: match.t2 };
+      if (match.penWinner === 1) return { side: 1, name: match.t1 };
+      if (match.penWinner === 2) return { side: 2, name: match.t2 };
+      return null;
+    }
+
+    function recomputeProgression() {
+      for (let r = 0; r < state.rounds.length - 1; r++) {
+        const cur = state.rounds[r];
+        const next = state.rounds[r + 1];
+        for (let m = 0; m < cur.length; m++) {
+          const w = getWinner(cur[m]);
+          const target = next[Math.floor(m / 2)];
+          const name = w ? w.name : '';
+          if (m % 2 === 0) {
+            if (target.t1 !== name) { target.t1 = name; target.s1 = ''; target.s2 = ''; target.penWinner = null; }
+          } else {
+            if (target.t2 !== name) { target.t2 = name; target.s1 = ''; target.s2 = ''; target.penWinner = null; }
+          }
+        }
+      }
+    }
+
+    function updateScore(r, m, side, val) {
+      const match = state.rounds[r][m];
+      if (side === 1) match.s1 = val; else match.s2 = val;
+      if (match.s1 !== match.s2) match.penWinner = null;
+      recomputeProgression();
+      saveState();
+      renderBracket();
+    }
+
+    function togglePenalty(r, m, side) {
+      const match = state.rounds[r][m];
+      match.penWinner = match.penWinner === side ? null : side;
+      recomputeProgression();
+      saveState();
+      renderBracket();
+    }
+
+    function buildMatchCard(rIdx, mIdx, match, isFinal) {
+      const winner = getWinner(match);
+      const isTie = match.s1 !== '' && match.s2 !== '' && Number(match.s1) === Number(match.s2) && match.t1 && match.t2 && match.t1 !== 'BYE' && match.t2 !== 'BYE';
+
+      const card = document.createElement('div');
+      card.className = 'match-card';
+
+      const head = document.createElement('div');
+      head.className = 'match-head';
+      head.innerHTML = `<span>${isFinal ? 'GRAND FINAL' : 'Match #' + (mIdx + 1)}</span>${isTie ? '<span class="tie-tag">SERI (P)</span>' : ''}`;
+      card.appendChild(head);
+
+      [1, 2].forEach(side => {
+        const name = side === 1 ? match.t1 : match.t2;
+        const score = side === 1 ? match.s1 : match.s2;
+        const isBye = name === 'BYE';
+        const isWin = winner && winner.side === side;
+
+        const row = document.createElement('div');
+        row.className = `team ${isWin ? 'winner' : ''} ${isBye ? 'bye' : ''}`;
+
+        const lbl = document.createElement('div');
+        lbl.className = 'team-label';
+        lbl.title = name || 'Menunggu...';
+
+        if (name && name !== 'BYE' && name.includes('-')) {
+          const parts = name.split('-');
+          const pName = parts[0].trim();
+          const pClub = parts.slice(1).join('-').trim();
+          const logoUrl = getClubLogo(pClub);
+
+          const mDiv = document.createElement('div');
+          mDiv.className = 'team-name-main';
+          mDiv.textContent = pName;
+
+          const sDiv = document.createElement('div');
+          sDiv.className = 'team-club-sub';
+          if (logoUrl) {
+            const img = document.createElement('img');
+            img.src = logoUrl;
+            img.alt = pClub;
+            img.className = 'club-logo';
+            img.onerror = function() { this.style.display = 'none'; };
+            sDiv.appendChild(img);
+          } else {
+            const sp = document.createElement('span');
+            sp.textContent = '⚽ ';
+            sp.style.marginRight = '3px';
+            sDiv.appendChild(sp);
+          }
+          const cTxt = document.createElement('span');
+          cTxt.textContent = pClub;
+          sDiv.appendChild(cTxt);
+
+          lbl.appendChild(mDiv);
+          lbl.appendChild(sDiv);
+        } else {
+          const mDiv = document.createElement('div');
+          mDiv.className = 'team-name-main';
+          mDiv.textContent = name || 'Menunggu...';
+          lbl.appendChild(mDiv);
+        }
+        row.appendChild(lbl);
+
+        if (name && !isBye) {
+          const sArea = document.createElement('div');
+          sArea.className = 'score-area';
+
+          const inp = document.createElement('input');
+          inp.type = 'number';
+          inp.min = '0';
+          inp.className = 'score-box';
+          inp.value = score;
+          inp.onchange = (e) => updateScore(rIdx, mIdx, side, e.target.value);
+          sArea.appendChild(inp);
+
+          if (isTie) {
+            const pBtn = document.createElement('button');
+            pBtn.type = 'button';
+            pBtn.className = `pen-btn ${match.penWinner === side ? 'active' : ''}`;
+            pBtn.textContent = 'P';
+            pBtn.onclick = () => togglePenalty(rIdx, mIdx, side);
+            sArea.appendChild(pBtn);
+          }
+          row.appendChild(sArea);
+        }
+
+        card.appendChild(row);
+      });
+
+      return card;
+    }
+
+    function renderBracket() {
+      const container = document.getElementById('bracketContainer');
+      document.getElementById('printTitle').textContent = state.title || 'Cyber Cup — eby playstation';
+
+      if (!state.rounds.length) {
+        container.className = 'empty-state';
+        container.innerHTML = `<div style="font-size:3rem;">🕹️</div><p><strong>Belum ada bagan turnamen</strong></p><p style="font-size:0.82rem;">Pilih slot (4–192), masukkan daftar pemain &amp; klub, lalu klik <strong>Acak &amp; Buat Bagan</strong>.</p>`;
+        document.getElementById('statSummary').textContent = '0 peserta • Bagan 0 slot';
+        return;
+      }
+
+      const size = state.rounds[0].length * 2;
+      const byes = Math.max(0, size - state.players.length);
+      document.getElementById('statSummary').textContent = `${state.players.length} peserta • Bagan ${size} slot • ${byes} BYE`;
+
+      container.className = 'two-side-board';
+      container.innerHTML = '';
+
+      const preFinalCount = state.rounds.length - 1;
+      const leftHalf = document.createElement('div');
+      leftHalf.className = 'side-half side-left';
+
+      const rightHalf = document.createElement('div');
+      rightHalf.className = 'side-half side-right';
+
+      for (let r = 0; r < preFinalCount; r++) {
+        const round = state.rounds[r];
+        const half = round.length / 2;
+        const col = document.createElement('div');
+        col.className = 'round-col';
+
+        const title = document.createElement('div');
+        title.className = 'round-title';
+        title.textContent = getRoundLabel(round.length, false);
+        col.appendChild(title);
+
+        const body = document.createElement('div');
+        body.className = 'round-body';
+
+        for (let m = 0; m < half; m++) {
+          const slot = document.createElement('div');
+          slot.className = `match-slot ${m % 2 === 0 ? 'pair-top' : 'pair-bottom'}`;
+          slot.appendChild(buildMatchCard(r, m, round[m], false));
+          if (r < preFinalCount - 1 && m % 2 === 0) {
+            const vLine = document.createElement('div');
+            vLine.className = 'connector-v';
+            slot.appendChild(vLine);
+          }
+          body.appendChild(slot);
+        }
+        col.appendChild(body);
+        leftHalf.appendChild(col);
+      }
+
+      const center = document.createElement('div');
+      center.className = 'center-final';
+      const trophy = document.createElement('div');
+      trophy.className = 'trophy-box';
+      trophy.innerHTML = `<div class="trophy-icon">🏆</div><div class="final-badge">FINAL</div>`;
+      center.appendChild(trophy);
+
+      const finalIdx = state.rounds.length - 1;
+      const finalMatch = state.rounds[finalIdx][0];
+      center.appendChild(buildMatchCard(finalIdx, 0, finalMatch, true));
+
+      const finalWinner = getWinner(finalMatch);
+      const champCard = document.createElement('div');
+      champCard.className = `champion-card ${finalWinner ? 'show' : ''}`;
+      champCard.innerHTML = `<div class="label">Grand Champion</div><div class="name">${finalWinner ? finalWinner.name : '-'}</div>`;
+      center.appendChild(champCard);
+
+      for (let r = preFinalCount - 1; r >= 0; r--) {
+        const round = state.rounds[r];
+        const half = round.length / 2;
+        const col = document.createElement('div');
+        col.className = 'round-col';
+
+        const title = document.createElement('div');
+        title.className = 'round-title';
+        title.textContent = getRoundLabel(round.length, true);
+        col.appendChild(title);
+
+        const body = document.createElement('div');
+        body.className = 'round-body';
+
+        for (let m = half; m < round.length; m++) {
+          const localIdx = m - half;
+          const slot = document.createElement('div');
+          slot.className = `match-slot ${localIdx % 2 === 0 ? 'pair-top' : 'pair-bottom'}`;
+          slot.appendChild(buildMatchCard(r, m, round[m], false));
+          if (r < preFinalCount - 1 && localIdx % 2 === 0) {
+            const vLine = document.createElement('div');
+            vLine.className = 'connector-v';
+            slot.appendChild(vLine);
+          }
+          body.appendChild(slot);
+        }
+        col.appendChild(body);
+        rightHalf.appendChild(col);
+      }
+
+      container.appendChild(leftHalf);
+      container.appendChild(center);
+      container.appendChild(rightHalf);
+    }
+
+    function printBracket() {
+      if (!state.rounds.length) {
+        alert('Buat bagan terlebih dahulu sebelum mencetak.');
+        return;
+      }
+      window.print();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function resetAll() {
+      if (!confirm('Hapus semua data pemain dan bagan turnamen?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(STORAGE_KEY + '_draft');
+      playersInput.value = '';
+      playerCountText.textContent = `0 / ${MAX_PLAYERS}`;
+      state = { title: 'Cyber Cup — eby playstation', players: [], rounds: [] };
+      tournamentTitle.value = state.title;
+      renderBracket();
+    }
+
+    (function init() {
+      const draft = localStorage.getItem(STORAGE_KEY + '_draft');
+      if (draft) {
+        playersInput.value = draft;
+        playerCountText.textContent = `${parsePlayers().length} / ${MAX_PLAYERS}`;
+      }
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          state = JSON.parse(saved);
+          if (state.title) tournamentTitle.value = state.title;
+          renderBracket();
+        } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>
